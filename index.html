@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Data, Your Control — Microsoft 365 for Malaysia</title>
+<meta name="description" content="A plain-language reference for Malaysian enterprise and public sector customers on data ownership, residency, and lawful access protections in Microsoft 365." />
+<style>
+  :root {
+    --ink: #1b1b1f;
+    --muted: #5b5b66;
+    --bg: #ffffff;
+    --soft: #f5f6fa;
+    --line: #e4e6ed;
+    --brand: #0067b8;
+    --brand-dark: #003e6b;
+    --accent: #50e6ff;
+    --warn: #b45309;
+    --good: #0a7a3b;
+    --shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    --radius: 14px;
+    --maxw: 1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600}
+  .brand .logo{width:26px;height:26px;display:inline-block;background:
+    conic-gradient(from 0deg at 50% 50%, #f25022 0 25%, #7fba00 0 50%, #00a4ef 0 75%, #ffb900 0 100%);border-radius:3px}
+  nav.links{display:flex;gap:20px;flex-wrap:wrap}
+  nav.links a{color:var(--ink);font-size:14px}
+  .hero{background:radial-gradient(1200px 500px at 80% -10%, #cfe9ff 0%, transparent 60%),linear-gradient(180deg,#f7fbff 0%,#ffffff 100%);border-bottom:1px solid var(--line)}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:64px 24px 56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-dark);background:#e6f1fb;padding:6px 10px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:60ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);text-decoration:none}
+  .btn-secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .hero-card h3{margin:0 0 10px;font-size:16px}
+  .hero-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+  .hero-card li{margin-bottom:6px}
+  section{padding:64px 0}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h2{font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
+  .section-lede{color:var(--muted);max-width:65ch;margin:0 0 32px}
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .15s ease, box-shadow .15s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{color:var(--muted);margin:0;font-size:14.5px}
+  .card .icon{width:36px;height:36px;border-radius:8px;background:#e6f1fb;color:var(--brand-dark);display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+  .alt{background:var(--soft)}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pillar{padding:18px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .pillar .num{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.08em}
+  .pillar h4{margin:6px 0 6px;font-size:15px}
+  .pillar p{margin:0;color:var(--muted);font-size:13.5px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+  th{background:#fafbfd;font-weight:600;color:var(--brand-dark)}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:600;letter-spacing:.04em}
+  .badge.good{background:#e6f5ec;color:var(--good)}
+  .badge.warn{background:#fff3e0;color:var(--warn)}
+  .scenario{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+  .scenario .tag{display:inline-block;font-size:11px;letter-spacing:.08em;color:#fff;background:var(--brand-dark);padding:4px 9px;border-radius:6px;margin-bottom:10px;text-transform:uppercase}
+  .scenario h3{margin:0 0 10px}
+  .scenario .qa{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin-top:12px}
+  .scenario .qa .label{color:var(--brand-dark);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .scenario .qa .text{color:var(--ink);font-size:14.5px}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  details[open]{box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::after{content:"+";font-weight:300;font-size:22px;color:var(--brand)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0;font-size:14.5px}
+  .callout{border-left:4px solid var(--brand);background:#f3f8fd;border-radius:8px;padding:14px 18px;margin:16px 0;color:var(--ink);font-size:14.5px}
+  .callout strong{color:var(--brand-dark)}
+  footer{background:#0b1f33;color:#cdd7e3;padding:40px 0;font-size:13.5px}
+  footer .container{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  footer h5{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+  footer a{color:#9bc4ee}
+  .disclaimer{margin-top:24px;border-top:1px solid #1d3550;padding-top:16px;color:#8aa1bb;font-size:12px;line-height:1.6}
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;padding:48px 20px}
+    h1{font-size:34px}
+    .grid-3,.grid-2,.pillars{grid-template-columns:1fr}
+    footer .container{grid-template-columns:1fr}
+    nav.links{display:none}
+    .scenario .qa{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="logo" aria-hidden="true"></span> Microsoft 365 — Data Sovereignty for Malaysia</div>
+    <nav class="links">
+      <a href="#ownership">Ownership</a>
+      <a href="#residency">Residency</a>
+      <a href="#lawful-access">Lawful Access</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#controls">Your Controls</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Reference brief · Malaysia enterprise &amp; public sector</span>
+      <h1>Your data is yours. We just help you keep it safe.</h1>
+      <p class="lede">A plain-language guide for Malaysian organisations evaluating Microsoft 365 — covering data ownership, where your data lives, how it is protected, and what happens if any government (including the United States) requests access.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#lawful-access">If a US authority requests our data…</a>
+        <a class="btn btn-secondary" href="#controls">See the controls you keep</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Quick summary">
+      <h3>The three things to remember</h3>
+      <ul>
+        <li><strong>You own your data.</strong> Microsoft is a custodian, not the owner.</li>
+        <li><strong>Malaysia data residency</strong> is available for core workloads via the Malaysia Central cloud region.</li>
+        <li><strong>We challenge improper requests</strong> from any government — and we publish the numbers.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="ownership">
+  <div class="container">
+    <h2>Who owns the data in Microsoft 365?</h2>
+    <p class="section-lede">Ownership is contractual, not implied. The Microsoft Product Terms and the Data Protection Addendum (DPA) state it plainly: customer data belongs to the customer.</p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">①</div>
+        <h3>You are the data controller</h3>
+        <p>Under Malaysia's Personal Data Protection Act (PDPA) 2010 (as amended 2024) and global frameworks like the GDPR, your organisation is the data controller. Microsoft acts as a data processor on your written instructions.</p>
+      </div>
+      <div class="card">
+        <div class="icon">②</div>
+        <h3>Microsoft does not mine your data</h3>
+        <p>Customer data in Microsoft 365 is not used to build advertising profiles, train foundation models, or be sold to third parties. This is committed in the Online Services Terms.</p>
+      </div>
+      <div class="card">
+        <div class="icon">③</div>
+        <h3>Portability is preserved</h3>
+        <p>You can export your mailboxes, files, Teams content, and identities at any time. If you leave the service, your data is retained for a defined retrieval window then deleted in line with the DPA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="residency" class="alt">
+  <div class="container">
+    <h2>Where does the data physically live?</h2>
+    <p class="section-lede">Microsoft operates a sovereign-grade datacenter region in Malaysia (Malaysia Central / Cyberjaya–Klang Valley), enabling in-country data residency for core Microsoft 365 workloads alongside Azure.</p>
+
+    <table>
+      <thead>
+        <tr><th>Workload</th><th>In-country residency (Malaysia)</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Exchange Online (mailboxes)</td>
+          <td><span class="badge good">Available</span></td>
+          <td>Provisioned for tenants with Malaysia as the billing/data location.</td>
+        </tr>
+        <tr>
+          <td>SharePoint Online &amp; OneDrive</td>
+          <td><span class="badge good">Available</span></td>
+          <td>Site collections and personal drives stored in-region.</td>
+        </tr>
+        <tr>
+          <td>Microsoft Teams (chat, files, recordings)</td>
+          <td><span class="badge good">Available</span></td>
+          <td>Files follow SharePoint; chat follows Exchange.</td>
+        </tr>
+        <tr>
+          <td>Microsoft Purview &amp; Defender telemetry</td>
+          <td><span class="badge warn">Partial</span></td>
+          <td>Some security signals are processed in regional hubs; pseudonymised where applicable.</td>
+        </tr>
+        <tr>
+          <td>Azure (paired services)</td>
+          <td><span class="badge good">Available</span></td>
+          <td>Malaysia Central with Azure Availability Zones for resilience.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout"><strong>Public sector note:</strong> Malaysia's MyDigital, the Cyber Security Act 2024, and MAMPU's cloud framework (Dasar Pengkomputeran Awan Sektor Awam) are accommodated through in-country residency, customer-managed keys, and contractual data-processing terms tailored for government workloads.</div>
+  </div>
+</section>
+
+<section id="lawful-access">
+  <div class="container">
+    <h2>"What if a US authority asks for our data?"</h2>
+    <p class="section-lede">This is the most common question we receive from Malaysian customers — both private and public sector. Here is the precise answer.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">PILLAR 1</div>
+        <h4>Redirect first</h4>
+        <p>If a US authority demands customer data, Microsoft's first step is to redirect the requester to the customer (your organisation) so the request is served on the data owner directly.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">PILLAR 2</div>
+        <h4>Challenge gag &amp; scope</h4>
+        <p>Microsoft challenges secrecy orders that prevent customer notification, and challenges requests that are overbroad, vague, or improperly issued — in court if necessary.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">PILLAR 3</div>
+        <h4>Notify customers</h4>
+        <p>If legally permitted, Microsoft notifies the affected customer before disclosure, so the customer can seek to quash the request locally.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">PILLAR 4</div>
+        <h4>Defend in court</h4>
+        <p>Through the Defending Your Data programme, Microsoft commits to litigate on behalf of public sector and enterprise customers when their data is sought without lawful basis.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>About the US CLOUD Act:</strong> The CLOUD Act allows US law enforcement to request data held by US-headquartered providers, regardless of where the data is stored. However, it explicitly permits providers to challenge requests that conflict with the laws of another country (such as Malaysia's PDPA). Microsoft has publicly committed to challenging such requests and has done so successfully on multiple occasions. The CLOUD Act does not give US authorities bulk or backdoor access to customer data — every request must be lawful, targeted, and reviewable.
+    </div>
+
+    <h2 style="margin-top:40px">What can a request <em>not</em> do?</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>It cannot bypass your encryption keys</h3>
+        <p>If you use <strong>Customer Key</strong>, <strong>Double Key Encryption (DKE)</strong>, or hold-your-own-key arrangements, Microsoft cannot decrypt the data even if compelled to hand over ciphertext.</p>
+      </div>
+      <div class="card">
+        <h3>It cannot grant ongoing surveillance</h3>
+        <p>Lawful requests are point-in-time, scoped to specific accounts or content. There is no "always-on" pipe to any government, and Microsoft would refuse one if asked.</p>
+      </div>
+      <div class="card">
+        <h3>It cannot operate in secret indefinitely</h3>
+        <p>Microsoft publishes a semi-annual Law Enforcement Requests Report and US National Security Orders Report disclosing volumes and outcomes.</p>
+      </div>
+      <div class="card">
+        <h3>It cannot override Malaysian law</h3>
+        <p>Where a US request would force Microsoft to violate PDPA or other Malaysian law, Microsoft uses the CLOUD Act's comity provisions to challenge the request in US courts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scenarios" class="alt">
+  <div class="container">
+    <h2>Realistic scenarios, answered</h2>
+    <p class="section-lede">How the protections above apply to situations Malaysian customers actually raise during procurement.</p>
+
+    <div class="scenario">
+      <span class="tag">Scenario 1 · Enterprise</span>
+      <h3>A US federal court issues a subpoena for the mailbox of a Malaysian bank executive.</h3>
+      <div class="qa">
+        <div class="label">What happens</div><div class="text">Microsoft receives the request and reviews its lawfulness and scope. Because the data subject and the data are in Malaysia, Microsoft challenges the request and redirects the requester to the customer. If a gag order is attached, Microsoft challenges the secrecy provision so the customer can be notified.</div>
+        <div class="label">Customer action</div><div class="text">The bank, once notified, can seek injunctive relief in Malaysia and engage Bank Negara and the Attorney General's Chambers as appropriate.</div>
+        <div class="label">Outcome</div><div class="text">In the majority of cases historically, such requests are either withdrawn, narrowed, or routed through a Mutual Legal Assistance Treaty (MLAT) — meaning the request must be approved by Malaysian authorities under Malaysian law before any disclosure.</div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <span class="tag">Scenario 2 · Public sector</span>
+      <h3>A US national security letter targets data of a Malaysian government agency tenant.</h3>
+      <div class="qa">
+        <div class="label">What happens</div><div class="text">Microsoft has a standing public commitment to challenge any government request — including national security demands — that targets a public sector customer's data. The request is contested on jurisdictional and constitutional grounds.</div>
+        <div class="label">Customer action</div><div class="text">The agency retains sole control of its encryption keys via Customer Key/DKE if configured. Even if compelled to produce data, Microsoft can only hand over ciphertext it cannot read.</div>
+        <div class="label">Outcome</div><div class="text">Defending Your Data: Microsoft litigates at its own cost. No Malaysian government data has been disclosed to a foreign authority by Microsoft outside an MLAT process.</div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <span class="tag">Scenario 3 · Insider misuse</span>
+      <h3>"Could a Microsoft employee read our SharePoint files?"</h3>
+      <div class="qa">
+        <div class="label">What happens</div><div class="text">By default, no Microsoft personnel have standing access to customer content. Service operations run with just-in-time, just-enough access requiring multi-party approval.</div>
+        <div class="label">Customer action</div><div class="text">Enable <strong>Customer Lockbox</strong> — any rare, exceptional access request from a Microsoft engineer requires explicit approval by your administrators before it can proceed. All access is logged and auditable in Microsoft Purview.</div>
+        <div class="label">Outcome</div><div class="text">You see, approve, deny, and audit every elevated access event — there is no "shadow access" pathway.</div>
+      </div>
+    </div>
+
+    <div class="scenario">
+      <span class="tag">Scenario 4 · Regulator inquiry</span>
+      <h3>Bank Negara or the Personal Data Protection Department requests audit evidence.</h3>
+      <div class="qa">
+        <div class="label">What happens</div><div class="text">You retain full audit, eDiscovery, and Purview reporting capability. Microsoft provides ISO 27001/27017/27018, SOC 1/2/3, and CSA STAR attestations under NDA, plus the Service Trust Portal for control mappings to Bank Negara's RMiT and PDPA standards.</div>
+        <div class="label">Customer action</div><div class="text">Generate evidence directly from your tenant; share Microsoft's third-party attestations with the regulator.</div>
+        <div class="label">Outcome</div><div class="text">Independent assurance without exposing Microsoft to your regulated data.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="container">
+    <h2>The controls you keep</h2>
+    <p class="section-lede">Sovereignty is a layered property. Microsoft 365 gives you operational, technical, and contractual controls — combine them based on data classification.</p>
+
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">🔑</div><h3>Customer Key</h3><p>Bring your own root key to encrypt mailboxes, OneDrive, SharePoint, and Teams files. Revoking the key revokes Microsoft's ability to access the data.</p></div>
+      <div class="card"><div class="icon">🔐</div><h3>Double Key Encryption</h3><p>Two keys protect highly sensitive content — one held by you, one by Microsoft. Both are required to decrypt; Microsoft alone cannot.</p></div>
+      <div class="card"><div class="icon">🛂</div><h3>Customer Lockbox</h3><p>Approve or reject any Microsoft engineer access request to your content, in real time, with full audit.</p></div>
+      <div class="card"><div class="icon">🌏</div><h3>Data residency commitments</h3><p>Provision your tenant in Malaysia Central; verify residency through the Microsoft 365 admin centre data location card.</p></div>
+      <div class="card"><div class="icon">📜</div><h3>Microsoft Purview</h3><p>Sensitivity labels, DLP, insider risk, audit, eDiscovery, and Communications Compliance — all controlled by you.</p></div>
+      <div class="card"><div class="icon">⚖️</div><h3>Defending Your Data</h3><p>Contractual commitment to challenge improper government requests for public sector and enterprise customers, at Microsoft's expense.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <p class="section-lede">Concise answers to the questions Malaysian procurement, legal, and security teams ask most often.</p>
+
+    <details>
+      <summary>Does the US CLOUD Act allow the US government to seize our data without us knowing?</summary>
+      <p>No. The CLOUD Act does not authorise bulk access, backdoors, or covert "always-on" surveillance. Each request must be a lawful, targeted legal process. Microsoft challenges gag orders and notifies customers when permitted. Microsoft has publicly committed (and litigated) to challenge requests that conflict with the laws of the customer's country.</p>
+    </details>
+    <details>
+      <summary>If our tenant is in Malaysia Central, can a US court still reach the data?</summary>
+      <p>A US court may issue a request to Microsoft as a US-headquartered provider, but the CLOUD Act explicitly recognises foreign-law conflicts. Microsoft will challenge requests that would force a violation of Malaysian law (e.g., PDPA). MLAT processes — which require Malaysian authority approval — remain the lawful channel for cross-border data requests.</p>
+    </details>
+    <details>
+      <summary>What stops Microsoft itself from reading our data?</summary>
+      <p>Encryption at rest and in transit, role-based access controls, Customer Lockbox approvals for any human access, and — most powerfully — Customer Key and Double Key Encryption, which let you hold the keys. With DKE, Microsoft mathematically cannot decrypt the content.</p>
+    </details>
+    <details>
+      <summary>Are we compliant with PDPA 2010 (amended 2024) by using Microsoft 365?</summary>
+      <p>Microsoft 365 provides the technical and contractual building blocks — data residency, processor terms, breach notification, sub-processor disclosure, audit rights — to support PDPA compliance. Compliance itself is a shared responsibility: your organisation, as data controller, must configure controls and govern use.</p>
+    </details>
+    <details>
+      <summary>What about Malaysia's Cyber Security Act 2024 and NCII obligations?</summary>
+      <p>For National Critical Information Infrastructure (NCII) entities, Microsoft 365 supports incident reporting timelines, audit evidence, and risk-management frameworks aligned with NACSA requirements. Customers retain operational sovereignty over data classification, retention, and incident response.</p>
+    </details>
+    <details>
+      <summary>Can MAMPU (public sector) audit Microsoft's controls?</summary>
+      <p>Yes. Microsoft provides third-party audit attestations (ISO 27001/27017/27018, SOC 1/2/3, CSA STAR), the Service Trust Portal, and customer-specific assurance briefings. Onsite audits of datacenter facilities are available under specific agreements.</p>
+    </details>
+    <details>
+      <summary>What happens to our data if we exit Microsoft 365?</summary>
+      <p>You can export your data at any time using built-in tools (eDiscovery, content search, Graph APIs, SharePoint Migration Tool). After tenant termination, customer data is retained for a defined retrieval window (typically 90 days), then deleted in accordance with the Data Protection Addendum.</p>
+    </details>
+    <details>
+      <summary>Where can we read Microsoft's official transparency disclosures?</summary>
+      <p>Microsoft publishes the Law Enforcement Requests Report, the US National Security Orders Report, and the Content Removal Requests Report semi-annually on the Microsoft Transparency Hub. These disclose request volumes, types, and outcomes — including the share of requests that result in no disclosure.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Next steps for your evaluation</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>1. Review the contract</h3><p>Request the Microsoft Product Terms, the Data Protection Addendum, and the Defending Your Data commitment from your account team.</p></div>
+      <div class="card"><h3>2. Run a residency check</h3><p>Confirm Malaysia Central provisioning in your tenant's admin centre and review the workload-by-workload residency table above.</p></div>
+      <div class="card"><h3>3. Pilot the controls</h3><p>Enable Customer Lockbox, configure a Purview sensitivity label, and trial Customer Key on a test mailbox to see sovereignty controls end to end.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <h5>About this brief</h5>
+      <p>Prepared for Malaysian enterprise and public sector reference. Designed to provide a balanced, factual view of data ownership, residency, and lawful-access protections in Microsoft 365.</p>
+    </div>
+    <div>
+      <h5>Reference resources</h5>
+      <p>
+        Microsoft Trust Center<br/>
+        Service Trust Portal<br/>
+        Microsoft Transparency Hub<br/>
+        Microsoft Product Terms &amp; DPA
+      </p>
+    </div>
+    <div>
+      <h5>Malaysian frameworks</h5>
+      <p>
+        PDPA 2010 (Amended 2024)<br/>
+        Cyber Security Act 2024 (NACSA)<br/>
+        BNM RMiT &amp; Cloud Risk<br/>
+        MAMPU Public Sector Cloud Policy
+      </p>
+    </div>
+    <div class="disclaimer" style="grid-column:1 / -1">
+      This document is provided for informational purposes only and does not constitute legal advice. Customers should consult their own legal counsel regarding the application of Malaysian law, the US CLOUD Act, and contractual commitments to their specific circumstances. Product availability, datacenter region status, and contractual terms may change; verify the latest commitments through the Microsoft Trust Center and your Microsoft account team. © Reference brief — not an official Microsoft publication.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
